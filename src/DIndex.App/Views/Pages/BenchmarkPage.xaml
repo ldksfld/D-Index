@@ -1,0 +1,233 @@
+<UserControl x:Class="DIndex.App.Views.Pages.BenchmarkPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BackgroundBrush}">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32,24">
+
+            <TextBlock Text="{StaticResource Benchmark.Title}" Style="{StaticResource TitleLarge}" Margin="0,0,0,4"/>
+            <TextBlock Text="{StaticResource Benchmark.Warning}"
+                       Foreground="{StaticResource WarningBrush}" FontSize="12" Margin="0,0,0,16"/>
+
+            <Border Background="{StaticResource ErrorBrush}" CornerRadius="10" Padding="14,10" Margin="0,0,0,16"
+                    Visibility="{Binding HasError, Converter={StaticResource BoolToVis}}">
+                <TextBlock Text="{Binding ErrorMessage}" Foreground="White" FontSize="13"
+                           TextWrapping="Wrap" FontFamily="Segoe UI"/>
+            </Border>
+
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Background="{StaticResource SurfaceBrush}" CornerRadius="10" Padding="20" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Text="{StaticResource Benchmark.Scenarios}" Style="{StaticResource TitleSmall}" Margin="0,0,0,12"/>
+                        <CheckBox Content="{StaticResource Benchmark.BstVsLinear}"
+                                  IsChecked="{Binding ScenarioBstLinear}" Margin="0,4"
+                                  IsEnabled="{Binding IsBusy, Converter={StaticResource BoolNegate}}"/>
+                        <CheckBox Content="{StaticResource Benchmark.QuickSort}"
+                                  IsChecked="{Binding ScenarioQuickSort}" Margin="0,4"
+                                  IsEnabled="{Binding IsBusy, Converter={StaticResource BoolNegate}}"/>
+                        <CheckBox Content="{StaticResource Benchmark.InterpolSearch}"
+                                  IsChecked="{Binding ScenarioInterpolation}" Margin="0,4"
+                                  IsEnabled="{Binding IsBusy, Converter={StaticResource BoolNegate}}"/>
+                        <CheckBox Content="Tree (BST/AVL vs Dict)"
+                                  IsChecked="{Binding ScenarioTreeSearch}" Margin="0,4"
+                                  IsEnabled="{Binding IsBusy, Converter={StaticResource BoolNegate}}"/>
+                        <CheckBox Content="LinkedList (власний vs BCL)"
+                                  IsChecked="{Binding ScenarioLinkedList}" Margin="0,4"
+                                  IsEnabled="{Binding IsBusy, Converter={StaticResource BoolNegate}}"/>
+                        <CheckBox Content="StoreInsert (DataEngine vs BCL)"
+                                  IsChecked="{Binding ScenarioStoreInsert}" Margin="0,4"
+                                  IsEnabled="{Binding IsBusy, Converter={StaticResource BoolNegate}}"/>
+                        <CheckBox Content="SnapshotIO (FileStream vs MMF)"
+                                  IsChecked="{Binding ScenarioSnapshotIo}" Margin="0,4"
+                                  IsEnabled="{Binding IsBusy, Converter={StaticResource BoolNegate}}"/>
+                        <CheckBox Content="CRC32 (table/BCL/SSE4.2)"
+                                  IsChecked="{Binding ScenarioCrc32}" Margin="0,4"
+                                  IsEnabled="{Binding IsBusy, Converter={StaticResource BoolNegate}}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Background="{StaticResource SurfaceBrush}" CornerRadius="10" Padding="20" Margin="8,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{StaticResource Benchmark.Sizes}" Style="{StaticResource TitleSmall}" Margin="0,0,0,12"/>
+                        <CheckBox Content="N = 1 000" IsChecked="{Binding N1k}" Margin="0,4"
+                                  IsEnabled="{Binding IsBusy, Converter={StaticResource BoolNegate}}"/>
+                        <CheckBox Content="N = 10 000" IsChecked="{Binding N10k}" Margin="0,4"
+                                  IsEnabled="{Binding IsBusy, Converter={StaticResource BoolNegate}}"/>
+                        <CheckBox Content="N = 100 000" IsChecked="{Binding N100k}" Margin="0,4"
+                                  IsEnabled="{Binding IsBusy, Converter={StaticResource BoolNegate}}"/>
+                        <CheckBox Content="N = 1 000 000" IsChecked="{Binding N1m}" Margin="0,4"
+                                  IsEnabled="{Binding IsBusy, Converter={StaticResource BoolNegate}}"/>
+                        <TextBlock Text="Режими GC (фільтр у таблиці)" Style="{StaticResource TitleSmall}" Margin="0,18,0,8"/>
+                        <CheckBox Content="Workstation GC" IsChecked="{Binding GcWorkstation}" Margin="0,4"
+                                  IsEnabled="{Binding IsBusy, Converter={StaticResource BoolNegate}}"/>
+                        <CheckBox Content="Server GC" IsChecked="{Binding GcServer}" Margin="0,4"
+                                  IsEnabled="{Binding IsBusy, Converter={StaticResource BoolNegate}}"/>
+                        <CheckBox Content="Збирати лічильники операцій (~30с)" IsChecked="{Binding CollectCounters}" Margin="0,8,0,4"
+                                  IsEnabled="{Binding IsBusy, Converter={StaticResource BoolNegate}}"/>
+
+                        <TextBlock Text="Розподіли (фільтр у таблиці)" Style="{StaticResource TitleSmall}" Margin="0,18,0,8"/>
+                        <CheckBox Content="Random" IsChecked="{Binding DistRandom}" Margin="0,2"/>
+                        <CheckBox Content="Sorted (insertion)" IsChecked="{Binding DistSorted}" Margin="0,2"/>
+                        <CheckBox Content="AlreadySorted" IsChecked="{Binding DistAlreadySorted}" Margin="0,2"/>
+                        <CheckBox Content="ReverseSorted" IsChecked="{Binding DistReverseSorted}" Margin="0,2"/>
+                        <CheckBox Content="NearSorted" IsChecked="{Binding DistNearSorted}" Margin="0,2"/>
+                        <CheckBox Content="ManyDuplicates" IsChecked="{Binding DistManyDuplicates}" Margin="0,2"/>
+                        <CheckBox Content="Uniform" IsChecked="{Binding DistUniform}" Margin="0,2"/>
+                        <CheckBox Content="Clustered" IsChecked="{Binding DistClustered}" Margin="0,2"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                <Button Style="{StaticResource PrimaryButton}" Margin="0,0,12,0"
+                        Content="{StaticResource Benchmark.Run}"
+                        Command="{Binding RunBenchmarksCommand}"
+                        IsEnabled="{Binding IsBusy, Converter={StaticResource BoolNegate}}"/>
+                <Button Style="{StaticResource DangerButton}" Margin="0,0,12,0"
+                        Content="Скасувати"
+                        Command="{Binding CancelRunCommand}"
+                        Visibility="{Binding CanCancel, Converter={StaticResource BoolToVis}}"/>
+                <Button Style="{StaticResource SecondaryButton}"
+                        Content="{StaticResource Benchmark.OpenReport}"
+                        Command="{Binding OpenReportCommand}"
+                        Visibility="{Binding HasReport, Converter={StaticResource BoolToVis}}"/>
+                <Button Style="{StaticResource SecondaryButton}" Margin="12,0,0,0"
+                        Content="Експорт в Excel"
+                        Command="{Binding ExportExcelCommand}"
+                        Visibility="{Binding HasRows, Converter={StaticResource BoolToVis}}"/>
+                <Button Style="{StaticResource SecondaryButton}" Margin="12,0,0,0"
+                        Content="Відкрити Excel"
+                        Command="{Binding OpenExcelCommand}"
+                        Visibility="{Binding HasExcel, Converter={StaticResource BoolToVis}}"/>
+                <Button Style="{StaticResource SecondaryButton}" Margin="12,0,0,0"
+                        Content="Експорт Markdown"
+                        Command="{Binding ExportMarkdownCommand}"
+                        Visibility="{Binding HasRows, Converter={StaticResource BoolToVis}}"/>
+                <Button Style="{StaticResource SecondaryButton}" Margin="12,0,0,0"
+                        Content="Експорт LaTeX"
+                        Command="{Binding ExportLatexCommand}"
+                        Visibility="{Binding HasRows, Converter={StaticResource BoolToVis}}"/>
+                <Button Style="{StaticResource SecondaryButton}" Margin="12,0,0,0"
+                        Content="Відкрити CSV-папку"
+                        Command="{Binding OpenCsvFolderCommand}"/>
+                <Button Style="{StaticResource SecondaryButton}" Margin="12,0,0,0"
+                        Content="Каркас статті"
+                        Command="{Binding ExportArticleCommand}"
+                        Visibility="{Binding HasRows, Converter={StaticResource BoolToVis}}"/>
+            </StackPanel>
+
+            <Border Background="{StaticResource SurfaceBrush}" CornerRadius="10" Padding="16" Margin="0,0,0,16">
+                <StackPanel>
+                    <ProgressBar IsIndeterminate="True" Height="3" Margin="0,0,0,10"
+                                 Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}"/>
+                    <TextBlock Text="{Binding ProgressText}" FontFamily="Consolas" FontSize="12"
+                               Foreground="{StaticResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding ElapsedText}" FontFamily="Consolas" FontSize="11"
+                               Foreground="{StaticResource TextMutedBrush}" Margin="0,6,0,0"
+                               Visibility="{Binding ElapsedText, Converter={StaticResource NullToVis}}"/>
+                    <TextBlock FontFamily="Consolas" FontSize="10" Margin="0,6,0,0"
+                               Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap"
+                               Visibility="{Binding ExePathDisplay, Converter={StaticResource NullToVis}}">
+                        <Run Text="EXE: "/>
+                        <Run Text="{Binding ExePathDisplay, Mode=OneWay}"/>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <Border Background="{StaticResource SurfaceBrush}" CornerRadius="10" Padding="16" Margin="0,0,0,16"
+                    Visibility="{Binding HasRows, Converter={StaticResource BoolToVis}}">
+                <StackPanel>
+                    <TextBlock Text="Графік середнього часу (логарифмічна шкала)" Style="{StaticResource TitleSmall}" Margin="0,0,0,12"/>
+                    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                        <Grid Height="160" MinWidth="600">
+                            <ItemsControl ItemsSource="{Binding Bars}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Width="60" Margin="3,0" ToolTip="{Binding Tooltip}">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="*"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+                                            <Rectangle Grid.Row="0"
+                                                       Fill="{StaticResource AccentBrush}"
+                                                       VerticalAlignment="Bottom"
+                                                       Height="{Binding BarHeight}"
+                                                       RadiusX="3" RadiusY="3"/>
+                                            <TextBlock Grid.Row="1" Text="{Binding MeanText}"
+                                                       FontSize="9" HorizontalAlignment="Center"
+                                                       Foreground="{StaticResource TextMutedBrush}"
+                                                       Margin="0,3,0,0"/>
+                                            <TextBlock Grid.Row="2" Text="{Binding Label}"
+                                                       FontSize="9" HorizontalAlignment="Center"
+                                                       Foreground="{StaticResource TextMutedBrush}"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       Margin="0,2,0,0"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Grid>
+                    </ScrollViewer>
+                </StackPanel>
+            </Border>
+
+            <Border Background="{StaticResource SurfaceBrush}" CornerRadius="10" Margin="0,0,0,16"
+                    Visibility="{Binding HasCounters, Converter={StaticResource BoolToVis}}">
+                <DockPanel>
+                    <Border DockPanel.Dock="Top" Padding="16,12"
+                            BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
+                        <TextBlock Text="Лічильники операцій (теорія vs практика)" Style="{StaticResource TitleSmall}"/>
+                    </Border>
+                    <DataGrid ItemsSource="{Binding Counters}" AutoGenerateColumns="False" IsReadOnly="True" MaxHeight="300">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Алгоритм" Binding="{Binding Algorithm}" Width="120"/>
+                            <DataGridTextColumn Header="Сценарій" Binding="{Binding Scenario}" Width="120"/>
+                            <DataGridTextColumn Header="N" Binding="{Binding N}" Width="100"/>
+                            <DataGridTextColumn Header="Σ операцій" Binding="{Binding TotalOps}" Width="120"/>
+                            <DataGridTextColumn Header="Сер. на виклик" Binding="{Binding AvgOpsPerCall, StringFormat=F2}" Width="130"/>
+                            <DataGridTextColumn Header="Тип" Binding="{Binding OpsName}" Width="120"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+
+            <Border Background="{StaticResource SurfaceBrush}" CornerRadius="10"
+                    Visibility="{Binding HasRows, Converter={StaticResource BoolToVis}}">
+                <DockPanel>
+                    <Border DockPanel.Dock="Top" Padding="16,12"
+                            BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
+                        <TextBlock Text="Результати аналізу" Style="{StaticResource TitleSmall}"/>
+                    </Border>
+                    <DataGrid ItemsSource="{Binding Rows}" AutoGenerateColumns="False" IsReadOnly="True" MaxHeight="400">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="{StaticResource Benchmark.ColMethod}" Binding="{Binding Method}" Width="*"/>
+                            <DataGridTextColumn Header="{StaticResource Benchmark.ColN}" Binding="{Binding N}" Width="80"/>
+                            <DataGridTextColumn Header="GC" Binding="{Binding Job}" Width="90"/>
+                            <DataGridTextColumn Header="Dist" Binding="{Binding Distribution}" Width="90"/>
+                            <DataGridTextColumn Header="{StaticResource Benchmark.ColMean}" Binding="{Binding MeanNs}" Width="120"/>
+                            <DataGridTextColumn Header="Median" Binding="{Binding Median}" Width="100"/>
+                            <DataGridTextColumn Header="{StaticResource Benchmark.ColStdDev}" Binding="{Binding StdDev}" Width="90"/>
+                            <DataGridTextColumn Header="StdErr" Binding="{Binding StdErr}" Width="90"/>
+                            <DataGridTextColumn Header="CI (±)" Binding="{Binding Ci}" Width="100"/>
+                            <DataGridTextColumn Header="Throughput" Binding="{Binding ThroughputOpsSec}" Width="110"/>
+                            <DataGridTextColumn Header="{StaticResource Benchmark.ColAlloc}" Binding="{Binding Alloc}" Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
